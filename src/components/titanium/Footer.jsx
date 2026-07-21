@@ -1,0 +1,4 @@
+import React from 'react';
+import { Radio } from 'lucide-react';
+
+export default function Footer(){return <footer id="contacto" className="border-t border-[var(--border-color)] px-4 py-12"><div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><div className="text-xl font-black">TITANIUM <span className="text-[#00a38f] dark:text-[#00F5D4]">AGENCY</span></div><p className="mt-3 max-w-md text-sm leading-6 text-[var(--text-muted)]">Formación, infraestructura y representación para la próxima generación de talento digital.</p></div><div className="flex flex-col gap-3 text-sm md:items-end"><a className="font-bold hover:text-[#7B2CBF]" href="mailto:contacto@titaniumagency.com">contacto@titaniumagency.com</a><span className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]"><Radio size={13} className="text-[#00a38f] dark:text-[#00F5D4]"/> Titanium Agency Network: Online</span></div></div></footer>}

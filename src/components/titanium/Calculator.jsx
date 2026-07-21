@@ -1,0 +1,22 @@
+import React, { useMemo, useState } from 'react';
+import { Check, Cpu, SlidersHorizontal, Plus } from 'lucide-react';
+import LeadModal from '@/components/titanium/LeadModal';
+import { useCart } from '@/components/titanium/CartContext';
+
+const planPrice = { 'Programa Iniciación Bronce': 49, 'Programa Optimización Plata': 99, 'Multiplataforma Titanium': 199 };
+
+const platforms = ['Twitch','YouTube','Kick','TikTok'];
+export default function Calculator() {
+  const [level,setLevel]=useState('zero'), [selected,setSelected]=useState(['Twitch']), [budget,setBudget]=useState(300), [open,setOpen]=useState(false);
+  const { addItem } = useCart();
+  const result=useMemo(()=>{ const plan=selected.length>1?'Multiplataforma Titanium':level==='zero'?'Programa Iniciación Bronce':'Programa Optimización Plata'; const gear=budget<200?['Filtros de software','Micrófono estándar','Iluminación básica']:budget<=600?['Micrófono USB dedicado','Webcam 1080p','Luz principal LED']:['Micrófono XLR + interfaz','Cámara mirrorless','Iluminación de estudio']; return {plan,gear}; },[level,selected,budget]);
+  const toggle=p=>setSelected(s=>s.includes(p)?(s.length>1?s.filter(x=>x!==p):s):[...s,p]);
+  const addPlan=()=>addItem({ id:`plan-${result.plan}`, name:`Plan: ${result.plan}`, price:planPrice[result.plan]||49 });
+  const route={level,platforms:selected,budget,plan:result.plan};
+  return <section id="academia" className="section-shell"><div className="mb-10 max-w-3xl"><p className="eyebrow">Módulo de calibración 01</p><h2>Calcula tu Ruta en Titanium Agency</h2><p className="section-copy">Configura tu punto de partida. El diagnóstico se actualiza en tiempo real.</p></div>
+    <div className="grid overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-2xl lg:grid-cols-12"><div className="space-y-8 p-6 md:p-10 lg:col-span-7"><label className="block font-bold">Tu Nivel Actual<select className="field mt-3" value={level} onChange={e=>setLevel(e.target.value)}><option value="zero">Empezar desde 0 (Nunca he streameado)</option><option value="experience">Tengo experiencia pero no logro crecer</option></select></label>
+      <fieldset><legend className="font-bold">Plataformas Objetivo</legend><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{platforms.map(p=><button type="button" key={p} onClick={()=>toggle(p)} className={`platform-check ${selected.includes(p)?'is-active':''}`} aria-pressed={selected.includes(p)}>{selected.includes(p)&&<Check size={16}/>} {p}</button>)}</div></fieldset>
+      <label className="block font-bold"><span className="flex justify-between">Presupuesto de Hardware <strong className="font-mono text-[#00a38f] dark:text-[#00F5D4]">${budget} USD</strong></span><input aria-label="Presupuesto de hardware" type="range" min="0" max="1500" step="50" value={budget} onChange={e=>setBudget(Number(e.target.value))} className="mt-5 w-full accent-[#7B2CBF]"/></label></div>
+      <div className="diagnostic p-6 md:p-10 lg:col-span-5"><div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#00F5D4]"><SlidersHorizontal size={15}/> Diagnóstico activo</div><h3 className="mt-6 text-3xl font-black">{result.plan}</h3><p className="mt-4 leading-7 text-slate-300">Te ayudaremos a configurar OBS, optimizar audio y alertas, y construir una identidad visual preparada para {selected.join(' + ')}.</p><div className="mt-7"><p className="flex items-center gap-2 font-bold"><Cpu size={18}/> Equipo recomendado</p><ul className="mt-4 space-y-3">{result.gear.map(g=><li key={g} className="flex gap-3 text-sm text-slate-300"><Check size={17} className="mt-0.5 text-[#00F5D4]"/>{g}</li>)}</ul></div><button onClick={()=>setOpen(true)} className="pulse-cta mt-9 min-h-12 w-full rounded-xl bg-[#00F5D4] px-5 font-extrabold text-[#071017]">Reservar Asesoría Gratuita</button><button onClick={addPlan} className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#7B2CBF] bg-[#7B2CBF]/10 px-5 font-bold text-[#7B2CBF]"><Plus size={18}/> Agregar plan al carrito · ${planPrice[result.plan]||49} USD</button></div></div><LeadModal open={open} onClose={()=>setOpen(false)} route={route}/>
+  </section>;
+}
