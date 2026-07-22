@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, CreditCard, Landmark, Bitcoin, Copy, CheckCircle2, Loader2, Upload, QrCode } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { addSimulatedOrder } from '@/data/localDb';
 import { useCart, ARS_RATE } from '@/components/titanium/CartContext';
 
 const tabs = [
@@ -15,7 +15,7 @@ export default function PaymentModal({ open, onClose, onDone }) {
   const [card, setCard] = useState({ number: '', exp: '', cvv: '' });
   const [copied, setCopied] = useState(false);
   const [file, setFile] = useState(null);
-  const [status, setStatus] = useState('idle'); // idle | loading | success
+  const [status, setStatus] = useState('idle');
 
   if (!open) return null;
 
@@ -25,7 +25,7 @@ export default function PaymentModal({ open, onClose, onDone }) {
   const confirm = async () => {
     setStatus('loading');
     const amount = currency === 'ARS' ? totalUSD * ARS_RATE : totalUSD;
-    await base44.entities.SimulatedOrder.create({
+    addSimulatedOrder({
       item_details: items.map(i => ({ name: i.name, price: i.price, quantity: i.quantity })),
       total_amount: amount,
       currency,

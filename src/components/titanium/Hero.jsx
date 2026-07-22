@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowRight, Radio } from 'lucide-react';
-import { Image } from '@/components/ui/image';
 
 const logo = 'https://media.base44.com/images/public/user_6a561c4fe266373671425d58/0561c2512_image.png';
 export default function Hero() {
@@ -12,7 +11,7 @@ export default function Hero() {
         <p className="mt-7 max-w-3xl text-lg leading-8 text-[var(--text-muted)] md:text-xl">Llevamos tu canal al siguiente nivel desde cero. Optimización multiplataforma, asesoría técnica y representación comercial con infraestructura costo-amigable.</p>
         <a href="#academia" className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-xl bg-[#00F5D4] px-6 font-extrabold text-[#071017] shadow-[0_0_35px_rgba(0,245,212,.25)] transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F5D4]">Calibrar mi ruta <ArrowRight size={19}/></a>
       </div>
-      <div className="viewfinder relative mx-auto w-full max-w-sm lg:col-span-4"><div className="rounded-3xl border border-[var(--border-color)] bg-white p-7 shadow-2xl"><Image src={logo} alt="Emblema de Titanium Agency, una guerrera con lanza y escudo" className="aspect-square w-full" fittingType="fit"/></div></div>
+      <div className="viewfinder relative mx-auto w-full max-w-sm lg:col-span-4"><div className="rounded-3xl border border-[var(--border-color)] bg-white p-7 shadow-2xl"><img src={logo} alt="Emblema de Titanium Agency, una guerrera con lanza y escudo" className="aspect-square w-full object-contain"/></div></div>
     </div>
   </section>;
 }

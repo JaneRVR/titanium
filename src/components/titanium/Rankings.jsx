@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Crown, Medal, Award, TrendingUp, Eye, Clock } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { getStreamers } from '@/data/localDb';
 
 const medal = {
   1: { grad: 'linear-gradient(135deg,#FFD700,#FFA94D)', glow: 'podium-gold-glow', Icon: Crown, badge: 'MVP Titanium', color: '#FFD700' },
@@ -12,7 +12,7 @@ export default function Rankings() {
   const [period, setPeriod] = useState('weekly');
   const [streamers, setStreamers] = useState([]);
   const [loading, setLoading] = useState(true);
-  useEffect(() => { base44.entities.Streamer.list('-created_date', 50).then(d => { setStreamers(d); setLoading(false); }); }, []);
+  useEffect(() => { setStreamers(getStreamers()); setLoading(false); }, []);
   const ranked = useMemo(() => [...streamers].sort((a, b) => (b[`${period}_score`] || 0) - (a[`${period}_score`] || 0)).slice(0, 10), [streamers, period]);
   const top3 = ranked.slice(0, 3);
   const rest = ranked.slice(3, 10);
@@ -34,7 +34,7 @@ export default function Rankings() {
           {podiumOrder.map(s => {
             const place = top3.indexOf(s) + 1;
             const m = medal[place];
-            return <div key={s.id} className={`podium-card ${place===1?'is-first':''} ${m.glow}`} style={{ background: m.grad, padding: 2, borderRadius: '1.25rem' }}>
+            return <div key={s.id||s.username} className={`podium-card ${place===1?'is-first':''} ${m.glow}`} style={{ background: m.grad, padding: 2, borderRadius: '1.25rem' }}>
               <div className="h-full rounded-[1.15rem] bg-[var(--bg-card)] p-5 text-center">
                 <div className="flex items-center justify-center gap-2"><m.Icon size={22} style={{ color: m.color }} /><span className="rounded-full bg-[var(--bg-main)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">{m.badge}</span></div>
                 <div className="mx-auto mt-4 grid h-20 w-20 place-items-center rounded-2xl bg-gradient-to-br from-[#00F5D4] to-[#7B2CBF] text-2xl font-black text-[#071017]">{s.username.slice(0,2).toUpperCase()}</div>
@@ -54,7 +54,7 @@ export default function Rankings() {
         <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)]">
           <div className="hidden grid-cols-[3rem_1fr_8rem_6rem_6rem_7rem] items-center gap-3 border-b border-[var(--border-color)] px-5 py-3 font-mono text-[11px] uppercase tracking-widest text-[var(--text-muted)] sm:grid md:px-6"><span>#</span><span>Streamer</span><span>Plataforma</span><span>Horas</span><span>Pico</span><span>Crecimiento</span></div>
           {rest.map((s, i) => (
-            <div key={s.id} className="grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-[var(--border-color)] px-5 py-3 last:border-0 sm:grid-cols-[3rem_1fr_8rem_6rem_6rem_7rem] md:px-6">
+            <div key={s.id||s.username} className="grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-[var(--border-color)] px-5 py-3 last:border-0 sm:grid-cols-[3rem_1fr_8rem_6rem_6rem_7rem] md:px-6">
               <span className="font-mono text-lg font-black text-[var(--text-muted)]">{i+4}</span>
               <div className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#00F5D4] to-[#7B2CBF] text-sm font-black text-[#071017]">{s.username.slice(0,2).toUpperCase()}</span><span className="min-w-0 truncate font-bold">@{s.username}</span></div>
               <span aria-label={`Streaming on ${s.main_platform}`} className="hidden rounded-md border border-[var(--border-color)] px-2 py-1 text-center font-mono text-[11px] sm:block">{s.main_platform}</span>

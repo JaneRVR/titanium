@@ -1,6 +1,5 @@
 import React from 'react';
 import { Shield, Cpu, Radio, Users } from 'lucide-react';
-import { Image } from '@/components/ui/image';
 
 const logo = 'https://media.base44.com/images/public/user_6a561c4fe266373671425d58/0561c2512_image.png';
 const pillars = [
@@ -16,7 +15,7 @@ export default function About() {
     <div className="grid items-center gap-12 lg:grid-cols-12">
       <div className="viewfinder relative mx-auto w-full max-w-sm lg:col-span-5">
         <div className="rounded-3xl border border-[var(--border-color)] bg-white p-8 shadow-2xl">
-          <Image src={logo} alt="Emblema de Titanium Agency, guerrera con lanza y escudo" className="aspect-square w-full" fittingType="fit"/>
+          <img src={logo} alt="Emblema de Titanium Agency, guerrera con lanza y escudo" className="aspect-square w-full object-contain"/>
         </div>
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
